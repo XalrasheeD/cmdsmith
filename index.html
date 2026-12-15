@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OffSec Command Forge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="head-row">
+    <div>
+      <h1>OffSec Command Forge</h1>
+      <span class="tagline">loading…</span>
+    </div>
+    <div class="actions">
+      <button id="copyVisibleBtn" class="btn" type="button"
+        title="Copy every currently visible command as a shell script">Copy .sh</button>
+      <button id="wipeBtn" class="btn danger" type="button">Wipe inputs</button>
+    </div>
+  </div>
+
+  <div class="vars">
+    <label>Target IP / CIDR
+      <input id="v-ip" type="text" autocomplete="off" spellcheck="false" placeholder="10.10.11.45">
+    </label>
+    <label>Domain
+      <input id="v-domain" type="text" autocomplete="off" spellcheck="false" placeholder="corp.local">
+    </label>
+    <label>Username
+      <input id="v-user" type="text" autocomplete="off" spellcheck="false" placeholder="svc_scan">
+    </label>
+    <label>Password
+      <input id="v-pass" type="text" autocomplete="off" spellcheck="false" placeholder="P@ssw0rd123">
+    </label>
+    <label>NTLM Hash
+      <input id="v-hash" type="text" autocomplete="off" spellcheck="false" placeholder="optional">
+    </label>
+    <label title="krbtgt NTLM hash — golden ticket commands only">krbtgt hash
+      <input id="v-krbtgt" type="text" autocomplete="off" spellcheck="false" placeholder="optional">
+    </label>
+    <label title="Domain SID (S-1-5-21-…) — ticket forging">Domain SID
+      <input id="v-sid" type="text" autocomplete="off" spellcheck="false" placeholder="optional">
+    </label>
+    <label title="CA common name — certipy commands only">CA name
+      <input id="v-ca" type="text" autocomplete="off" spellcheck="false" placeholder="optional">
+    </label>
+  </div>
+
+  <div class="filters">
+    <input id="search" type="search"
+      placeholder="Search commands, tools, tags, telemetry… ( / )"
+      autocomplete="off" spellcheck="false">
+    <select id="toolFilter" aria-label="Filter by tool"></select>
+    <select id="opsecFilter" aria-label="Filter by OPSEC noise">
+      <option value="all">All OPSEC</option>
+      <option value="low">Low noise</option>
+      <option value="medium">Medium</option>
+      <option value="noisy">Noisy</option>
+    </select>
+  </div>
+
+  <div class="phases" id="phaseTags"></div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<div class="load-more-wrap">
+  <button id="loadMore" class="load-more" type="button" hidden>Load more</button>
+</div>
+
+<footer>
+  All processing is client-side. No backend, no analytics, no network requests.<br>
+  MIT (code) · CC-BY-4.0 (dataset) · only use on systems you're authorized to test.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
